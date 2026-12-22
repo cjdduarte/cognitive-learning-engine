@@ -49,8 +49,8 @@
       <path d="M-7-4v8M7-4v8" stroke="#88ead2" stroke-width="5"/>
     </g>
     <text x="135" y="162" style="font-size:26px;font-weight:800">Agente principal</text>
-    <text x="135" y="189">O chat que você abriu.</text>
-    <text x="135" y="213">Estuda, registra, corrige e salva.</text>
+    <text x="135" y="189">Seu chat, com o modelo que você escolheu.</text>
+    <text x="135" y="213">Lê o vídeo ou o livro, registra e corrige.</text>
     <text x="135" y="237" style="font-weight:750">Só ele grava no estudo.</text>
     <text x="135" y="261">Chama cada subagente e recebe o resultado.</text>
     <rect x="815" y="125" width="155" height="157" rx="23" fill="#faf6e8"/>
@@ -68,7 +68,7 @@
     <text x="707" y="261" style="fill:#ffda7a;font-weight:700">decisões</text>
   </g>
   <text x="187" y="324" class="heading">Em cada aula</text>
-  <path d="M406 316H967" stroke="#88ead2" stroke-width="2"/>
+  <text x="370" y="323" class="note">Sempre · se possível, com outro modelo</text>
   <use xlink:href="#link" y="387"/>
   <g class="dark">
     <rect x="185" y="340" width="785" height="95" rx="18" fill="#faf6e8"/>

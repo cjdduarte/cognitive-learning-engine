@@ -61,6 +61,8 @@ Confira o resultado e o consumo. Se gostar, abra uma sessão nova na mesma pasta
 
 Outros pedidos: "continue o estudo", "o que o curso diz sobre X?", "valide este projeto contra o curso", "aplique ao projeto `<caminho>`".
 
+Em vídeo, o agente não assiste ao arquivo inteiro: lê a legenda e tira do vídeo até 20 imagens por aula, com o `ffmpeg`. Você não precisa exportar nada. Se já tiver imagens exportadas, a skill também as usa, no formato `Aula 1/frame_001_0090.00s.jpg` (o segundo do vídeo vem no fim do nome).
+
 ## Quem conversa com quem
 
 Os subagentes não falam entre si: o agente do seu chat chama cada um, entrega só o material necessário e recebe o resultado. Assim, quem confere trabalha sem ver a conversa de quem escreveu. Esse isolamento é uma instrução da skill, não um bloqueio técnico.
