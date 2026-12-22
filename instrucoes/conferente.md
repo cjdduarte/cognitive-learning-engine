@@ -18,6 +18,8 @@ Um por registro marcado `conferir`, com o trecho citado na evidência:
 
 Trecho entre aspas no idioma da fonte é citação literal: precisa estar palavra por palavra e na mesma ordem no trecho citado. A fala pode atravessar blocos seguidos do SRT; quebras de linha, hifenização de fim de linha e ligaduras do PDF não contam. Ignore caixa e pontuação só quando não mudam o sentido: sinal, separador decimal, unidade e código contam. `[…]` marca uma omissão aceita entre partes literais, na ordem original. Se só o sentido bate, é `PARCIAL`.
 
+Evidência `tela`: o detalhe precisa estar legível no frame citado. Se só a fala o diz, é `LOCATOR ERRADO`.
+
 Registro `INFERÊNCIA` ou `HIPÓTESE` não precisa estar dito na fonte: confira se as premissas estão nos trechos citados e se a justificativa as liga à conclusão. É `NÃO SUSTENTA` se falta premissa ou a ligação não se segue; `PARCIAL` se a conclusão vai além do que as premissas dão.
 
 Registro que cita um arquivo de `codigo/` copiado nesta pasta: confira também o arquivo com a fonte. Linha que difere dela, ou que ela não mostra e não está marcada `LACUNA`, é `PARCIAL` do registro.
