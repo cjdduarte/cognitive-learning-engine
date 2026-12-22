@@ -1,0 +1,94 @@
+# Cognitive Learning Engine
+
+Skill para agentes de IA que transforma um curso em vídeo ou um livro técnico no especialista que guia outra LLM a implementar, validar e tirar dúvidas, com a fonte citada em cada afirmação.
+
+**Versão beta.** As instruções estão em português; o estudo é escrito na língua em que você fala com o agente.
+
+## O que ela faz
+
+![Fluxo da skill: você traz um curso em vídeo ou livro e o seu objetivo; para cada aula, ela estuda, registra, confere com outro agente e corrige; o resultado é uma base de conhecimento e um guia, que o agente usa para implementar, validar e tirar dúvidas.](docs/fluxo.svg)
+
+1. **Estuda** uma aula ou capítulo por vez e registra conceitos, métodos, código, contradições e lacunas, com o tempo do vídeo ou a seção do livro.
+2. **Confere** cada aula com um subagente que lê só os registros e a fonte, e procura erros e omissões.
+3. **Gera um guia** (`estudo/guia.md`) com os passos na ordem de execução e uma verificação em cada um.
+4. **Responde dúvidas** e **valida uma implementação** contra o que a fonte ensina.
+
+Tudo fica em `estudo/`, dentro da pasta do curso, num repositório git próprio.
+
+## Instalar
+
+Com [Node.js](https://nodejs.org) 22.20 ou mais novo:
+
+```sh
+npx skills add cjdduarte/cognitive-learning-engine -g
+```
+
+O instalador pergunta para qual agente. Para escolher direto no comando:
+
+| Agente | Acrescente | Onde ele lê a skill |
+|---|---|---|
+| Claude Code | `-a claude-code` | `~/.claude/skills/` |
+| Codex | `-a codex` | `~/.agents/skills/` |
+| omp | `-a codex` (o omp não está na lista, mas lê a mesma pasta) | `~/.agents/skills/` |
+
+Sem `-g`, a skill fica só no projeto atual. Depois de instalar, abra uma sessão nova do agente.
+
+```sh
+npx skills update cognitive-learning-engine -g   # atualizar
+npx skills remove cognitive-learning-engine -g   # remover
+```
+
+Para estudar, a skill também usa estas ferramentas, sem nenhum pacote Python a instalar:
+
+| Para | Precisa de |
+|---|---|
+| Sempre | `git` (com `user.name` e `user.email`), `python3`, `sha256sum` |
+| Vídeo | `ffmpeg` |
+| PDF | `pdfinfo`, `pdftotext` e `pdftoppm` (pacote Poppler); `tesseract` só para livro escaneado |
+| EPUB | `unzip` |
+
+No Windows, use o [WSL2](https://learn.microsoft.com/pt-br/windows/wsl/install), com o agente, a skill e estas ferramentas instalados dentro dele. Ainda não foi testado.
+
+## Usar
+
+Crie uma pasta por curso ou assunto, com os vídeos e suas legendas (`.srt` ou `.vtt`) ou o livro (`.pdf` ou `.epub`). Vídeo sem legenda não entra no estudo. Abra o agente nessa pasta e peça:
+
+> Use a skill cognitive-learning-engine. Meu objetivo é [o que você quer construir ou resolver]. Estude só as 2 primeiras aulas que ajudem nisso, uma por vez, e pare sem gerar o guia.
+
+Confira o resultado e o consumo. Se gostar, abra uma sessão nova na mesma pasta e peça:
+
+> Use a skill cognitive-learning-engine e continue o estudo. Estude todas as aulas que ajudem no meu objetivo, uma por vez, até não restar pendente, e depois gere o guia.
+
+Outros pedidos: "continue o estudo", "o que o curso diz sobre X?", "valide este projeto contra o curso", "aplique ao projeto `<caminho>`".
+
+## Quem conversa com quem
+
+Os subagentes não falam entre si: o agente do seu chat chama cada um, entrega só o material necessário e recebe o resultado. Assim, quem confere trabalha sem ver a conversa de quem escreveu. Esse isolamento é uma instrução da skill, não um bloqueio técnico.
+
+![Conversa entre os agentes: você fala com o agente principal, o único que grava no estudo. Em cada aula, ele chama o conferente. No autoteste, opcional, chama gerador, filtro, respondedor e juiz. Ao aplicar o estudo a um projeto, chama o refutador. Nenhum subagente fala com outro, e no máximo dois trabalham ao mesmo tempo.](docs/agentes.svg)
+
+## Limites
+
+- **Consumo:** cada aula usa de um a quatro subagentes, no máximo dois ao mesmo tempo. Num curso longo, comece por poucas aulas.
+- **Agente:** desenvolvida e usada no omp, com um subagente chamado `task`. Não foi testada em outros agentes; sem subagentes, ela pede que você abra as conferências.
+- **Testado nesta versão:** um estudo de livros em EPUB, do início ao guia. Cursos em vídeo foram estudados em versões anteriores; PDF, cursos muito longos e a guarda do código das aulas ainda não foram testados nesta.
+- **Conferência não é garantia:** o que mudou depois dela fica marcado `não conferido`.
+- **FragmentAI**, citado nas instruções, é um conversor de EPUB do autor, ainda não publicado. Você não precisa dele: a skill lê o EPUB direto.
+
+## Direitos autorais
+
+Use só material a que você tem acesso legal. A pasta `estudo/` contém trechos e código da fonte: não a publique sem permissão do autor.
+
+## Para quem for modificar a skill
+
+Quem só usa a skill pode pular esta parte. Se você alterou algum arquivo de `scripts/`, rode os testes na raiz do repositório para ver se nada quebrou:
+
+```sh
+for t in scripts/test_*.py; do python3 "$t"; done
+```
+
+O comando roda os três testes, um depois do outro. Cada um que passa mostra `ok`; se algum falhar, aparece o erro. Eles testam só os scripts, sem chamar nenhuma IA.
+
+## Licença
+
+[MIT](LICENSE)
