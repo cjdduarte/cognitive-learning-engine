@@ -1,6 +1,6 @@
 # Cognitive Learning Engine
 
-Skill para agentes de IA que transforma um curso em vídeo ou um livro técnico no especialista que guia outra LLM a implementar, validar e tirar dúvidas, com a fonte citada em cada afirmação.
+Skill para agentes de IA que estuda um curso em vídeo ou um livro técnico e escreve um guia para você construir o que ele ensina. Depois, o agente segue o guia, confere o seu projeto e tira dúvidas, citando a fonte.
 
 **Versão beta.** As instruções estão em português; o estudo é escrito na língua em que você fala com o agente.
 
@@ -73,7 +73,7 @@ Os subagentes não falam entre si: o agente do seu chat chama cada um, entrega s
 
 - **Consumo:** cada aula usa de um a quatro subagentes, no máximo dois ao mesmo tempo. Num curso longo, comece por poucas aulas.
 - **Agente:** desenvolvida e usada no omp, com um subagente chamado `task`. Não foi testada em outros agentes; sem subagentes, ela pede que você abra as conferências.
-- **Modelo:** a skill não fixa nenhum. Quem estuda é o modelo do seu chat; o dos subagentes depende do seu agente (no Claude Code e no Codex, em geral, é o mesmo do chat). O do chat, o do conferente e o do gerador do autoteste precisam enxergar imagens. Se puder escolher, use no conferente um modelo diferente do chat.
+- **Modelo:** a skill não fixa nenhum. Quem estuda é o modelo do seu chat; o dos subagentes depende do seu agente (no Claude Code e no Codex, em geral, é o mesmo do chat). Escolha modelos que enxerguem imagens. Se puder, use no conferente um modelo diferente do chat.
 - **Testado nesta versão:** um estudo de livros em EPUB, do início ao guia. Cursos em vídeo foram estudados em versões anteriores; PDF, cursos muito longos e a guarda do código das aulas ainda não foram testados nesta.
 - **Conferência não é garantia:** o que mudou depois dela fica marcado `não conferido`.
 - **FragmentAI**, citado nas instruções, é um conversor de EPUB do autor, ainda não publicado. Você não precisa dele: a skill lê o EPUB direto.
