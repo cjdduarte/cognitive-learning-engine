@@ -11,14 +11,12 @@ Um por registro marcado `conferir`, com o trecho citado na evidência:
 - `SUSTENTA`: as mesmas entidades, quantidades, unidades e condições estão no trecho citado.
 - `PARCIAL`: falta condição ou exceção, ou o estatuto está forte demais (inferência dada como fala do autor).
 - `NÃO SUSTENTA`: o trecho não diz isso ou diz o contrário.
-- `LOCATOR ERRADO`: o conteúdo existe, mas em outro tempo, página ou seção.
+- `LOCATOR ERRADO`: o conteúdo existe, mas em outro tempo, página ou seção, ou só na fala quando a evidência cita a tela.
 - `CONTA NÃO FECHA (fonte)`: um número impresso na fonte não sai da conta refeita.
 - `CONTA NÃO FECHA (estudo)`: a conta feita pelo próprio registro está errada. Se a fonte também não fecha, dê os dois: `CONTA NÃO FECHA (fonte, estudo)`.
 - `SEM ACESSO`: não conseguiu abrir a evidência citada.
 
 Trecho entre aspas no idioma da fonte é citação literal: precisa estar palavra por palavra e na mesma ordem no trecho citado. A fala pode atravessar blocos seguidos do SRT; quebras de linha, hifenização de fim de linha e ligaduras do PDF não contam. Ignore caixa e pontuação só quando não mudam o sentido: sinal, separador decimal, unidade e código contam. `[…]` marca uma omissão aceita entre partes literais, na ordem original. Se só o sentido bate, é `PARCIAL`.
-
-Evidência `tela`: o detalhe precisa estar legível no frame citado. Se só a fala o diz, é `LOCATOR ERRADO`.
 
 Registro `INFERÊNCIA` ou `HIPÓTESE` não precisa estar dito na fonte: confira se as premissas estão nos trechos citados e se a justificativa as liga à conclusão. É `NÃO SUSTENTA` se falta premissa ou a ligação não se segue; `PARCIAL` se a conclusão vai além do que as premissas dão.
 
