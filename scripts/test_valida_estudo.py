@@ -50,7 +50,7 @@ def cria(pasta):
     acrescenta(e / "memory/knowledge-graph.md", "\nCON-001 --aplicação--> CON-002 (REL-001)\nCON-001 | Frete | x | y\n"
                                                 "CON-002 | Caixa | x | y\nCTR-001 | Valor | x | y\n")
     acrescenta(e / "reasoning/reviews.md", "| MAPA-L01 | L01 | conferente | NÃO SUSTENTA | x | y |\n"
-                                           "| MAPA-L01 | L01 | conferente (extra) | SUSTENTA | x | y |\n")
+                                           "| MAPA-L01 | L01 | conferente (extra) [a/b-1] | SUSTENTA | x | y |\n")
     (e / "courses/lesson-001.md").write_text(LICAO, encoding="utf-8")
     return e
 
@@ -103,7 +103,7 @@ with tempfile.TemporaryDirectory() as d:
         (e / arq).write_text(antes, encoding="utf-8")
 
     # rodada do operador não conta no máximo de duas; mapa aceito pelo operador fecha a aula
-    acrescenta(e / REV, "| MAPA-L01 | L01 | conferente (operador) | NÃO SUSTENTA | x | y |\n")
+    acrescenta(e / REV, "| MAPA-L01 | L01 | conferente (operador) [a/b-1] | NÃO SUSTENTA | x | y |\n")
     acrescenta(e / LIC, "\naceito pelo operador: basta\n")
     assert roda(e, "L01") == (0, "ok\n"), roda(e, "L01")
     # aula concluída sem a contagem de omissões é aviso
