@@ -116,29 +116,30 @@ with tempfile.TemporaryDirectory() as d:
     acrescenta(e / CON, "FATO: solto\n")
     cod, saida = roda(e)
     assert cod == 0 and "afirmação sem evidência" in saida, (cod, saida)
-    # guia: todo MET aparece nele (só na conferência do estudo inteiro), e ID citado precisa existir
+    # guia: guia.md antigo é só aviso; guia.html é conferido, mas só na conferência do estudo inteiro; os dois juntos, erro
     acrescenta(e / "knowledge/methods.md", "\n### MET-001 — Calcular o frete\nFATO: x [L01 00:30]\n")
     acrescenta(e / GRAFO, "MET-001 | Frete | x | y\n")
-    assert "guia:" not in roda(e)[1]  # sem guia.md, nada a cobrar
-    (e / "guia.md").write_text("## G01 — Frete\n- Fazer: usar CON-001 [L01 00:10]\n", encoding="utf-8")
-    cod, saida = roda(e)
-    assert cod == 0 and "guia: MET-001" in saida, (cod, saida)
-    assert "guia:" not in roda(e, "L01")[1]
-    acrescenta(e / "guia.md", "\n## Fora do guia\n- MET-001: só ilustração\n")
     assert "guia:" not in roda(e)[1]
-    acrescenta(e / "guia.md", "- MET-404: nada\n")
+    (e / "guia.md").write_text("## G01 — Frete\n", encoding="utf-8")
     cod, saida = roda(e)
-    assert cod == 1 and "guia.md:6: cita MET-404" in saida, (cod, saida)
-    # guia: cada linha de Fazer com ID leva o localizador; as outras partes do passo e INFERÊNCIA, não
-    (e / "guia.md").write_text("## G01 — Frete\n- Fazer:\n  - [ ] um (MET-001)\n  - [ ] dois [L01 00:10] (MET-001)\n"
-                               "  - [ ] três (MET-001, INFERÊNCIA)\n- Cuidados: x (CTR-001)\n", encoding="utf-8")
+    assert cod == 0 and "aviso: guia: guia.md é do formato anterior" in saida, (cod, saida)
+    (e / "guia.html").write_text("<main></main>", encoding="utf-8")
     cod, saida = roda(e)
-    assert cod == 0 and "guia: G01: 1 linha(s) de Fazer" in saida, (cod, saida)
+    assert cod == 1 and "erro: guia: guia.md e guia.html juntos" in saida, (cod, saida)
+    antes = (e / INDICE).read_text(encoding="utf-8")
+    acrescenta(e / INDICE, "\n**Em andamento:** guia (conferir)\n")
+    assert "aviso: guia: guia.md e guia.html juntos" in roda(e)[1], roda(e)
+    (e / INDICE).write_text(antes, encoding="utf-8")
+    assert "erro: guia: partes fora do padrão" in saida and "erro: guia: 1 MET em nenhum quadro" in saida, saida
+    assert "guia:" not in roda(e, "L01")[1]
     (e / "guia.md").unlink()
+    (e / "guia.html").unlink()
     # arquivo de codigo/ que existe não é erro, nem com ponto final depois do nome
     (e / "codigo").mkdir()
     (e / "codigo/a.py").write_text("frete = 10  # [L01 00:10]\n", encoding="utf-8")
-    acrescenta(e / CON, "FATO: ver codigo/a.py. [L01 00:10]\n")
+    (e / "codigo/estudo").mkdir()
+    (e / "codigo/estudo/b.py").write_text("frete = 11\n", encoding="utf-8")
+    acrescenta(e / CON, "FATO: ver codigo/a.py e codigo/estudo/b.py. [L01 00:10]\n")
     assert roda(e)[0] == 0, roda(e)
     # livro: mapa por seção, sem tempos
     livro = LICAO.split("Limites:")[0] + "Limites: de Intro a Fim\n\n| Trecho | T | IDs |\n|---|---|---|\n| Intro | — | CON-001 |\n"

@@ -1,6 +1,6 @@
 ---
 name: cognitive-learning-engine
-description: Transforma um curso em vídeo (legendas SRT + frames) ou livro técnico (PDF ou EPUB) da pasta atual no especialista que guia uma LLM a implementar, validar e tirar dúvidas, com base cumulativa em `estudo/`, evidência em cada afirmação e conferência independente. Use para começar, continuar ou consultar o estudo de um curso ou livro, gerar o guia de implementação dele, validar código contra ele ou aplicá-lo a um projeto de software.
+description: Transforma um curso em vídeo (legendas SRT + frames) ou livro técnico (PDF ou EPUB) da pasta atual no especialista que guia uma LLM a implementar, validar e tirar dúvidas, com base cumulativa em `estudo/`, evidência em cada afirmação e conferência independente. Use para começar, continuar ou consultar o estudo de um curso ou livro, gerar o guia dele (detalhado, para uma pessoa ler e uma LLM seguir), validar código contra ele ou aplicá-lo a um projeto de software.
 ---
 
 # COGNITIVE LEARNING ENGINE
@@ -97,11 +97,11 @@ Em todo este arquivo, *aula* é a unidade de estudo (aula de vídeo ou capítulo
 
 #### Início de cada chamada
 
-Os passos 3 e 4 só valem quando o operador pede para estudar ou continuar. Numa consulta, responda como em "Recuperação", citando a evidência de cada afirmação, sem gravar nada; para gerar o guia ou validar uma implementação, leia `modos/guiar.md` e siga-o; num pedido de aplicar, siga o passo 5. Nesses casos, não estude nem retome aula, e o passo 2 só confere fontes alteradas, sem gravar nem fazer commit.
+Os passos 3 e 4 só valem quando o operador pede para estudar ou continuar. Numa consulta, responda como em "Recuperação", citando a evidência de cada afirmação, sem gravar nada; para gerar o guia (também quando o operador pede um tutorial ou uma explicação completa do curso; se já existe em dia, abra-o) ou validar uma implementação, leia `modos/guiar.md` e siga-o; num pedido de aplicar, siga o passo 5. Nesses casos, não estude nem retome aula, e o passo 2 só confere fontes alteradas, sem gravar nem fazer commit.
 
 1. **Criar:** sem `estudo/` e sem nenhuma legenda (também em subpastas) nem livro (PDF, EPUB ou `.epub.llm.md`) na pasta atual, pare e diga ao operador. Sem `estudo/`, rode `cp -r "<skill>/template" estudo && git -C estudo init -q`. Num `estudo/` criado com um template anterior, complete só o que faltar, sem tocar no que existe: `sources/` e `autoteste/` em `.gitignore`, o `.gitattributes` (`*.md diff=markdown`, que faz o `git diff` mostrar o `### <ID>` de cada trecho), a seção Fontes e a legenda de status em `course-index.md` e `reasoning/reviews.md`, copiados do template.
    Confira com `command -v` as ferramentas que esta pasta exige (`git` e `sha256sum` sempre; `ffmpeg` se houver arquivo de vídeo; `pdfinfo`, `pdftotext` e `pdftoppm` com PDF; `unzip` com EPUB; `python3` sempre, para contas, o extrator e o juiz) e `git -C estudo config user.name` e `user.email` (sem eles, o commit falha); faltando algo, diga ao operador o quê e pare.
-   Alterações não commitadas em `estudo/` são de um trabalho interrompido, identificado nesta ordem: a linha `**Em andamento:**` ou `**Autoteste em andamento:**` em `course-index.md` (num pedido de estudar ou continuar, retome esse trabalho, e o autoteste segue o passo 3; nos demais pedidos, só avise); uma aula `em andamento` (passo 3); a última aula `concluída` sem o commit exato `aula LNN` (`git -C estudo log --format=%s | grep -Fx "aula LNN"`; faça esse commit); se nada disso, uma indexação interrompida, que o passo 2 refaz e fecha com o commit `índice`.
+   Alterações não commitadas em `estudo/` são de um trabalho interrompido, identificado nesta ordem: a linha `**Em andamento:**` ou `**Autoteste em andamento:**` em `course-index.md` (num pedido de estudar, de continuar ou desse mesmo trabalho, retome-o, e o autoteste segue o passo 3; nos demais pedidos, só avise); uma aula `em andamento` (passo 3); a última aula `concluída` sem o commit exato `aula LNN` (`git -C estudo log --format=%s | grep -Fx "aula LNN"`; faça esse commit); se nada disso, uma indexação interrompida, que o passo 2 refaz e fecha com o commit `índice`.
 2. **Indexar:** ao estudar ou continuar, leia `modos/indexar.md` e siga-o. Em toda chamada, confira também:
    - **Fontes alteradas:** uma fonte já estudada cujo `sha256` mudou (livro: tabela de fontes; legenda: linha `Fonte:` do `lesson-NNN.md`; aula antiga sem hash: avise que não dá para conferir) não é reestudada por conta própria: diga ao operador quais aulas ela afeta; só ele manda reestudá-las (voltam a `pendente`). Até ele decidir, elas ficam fora do autoteste, do guia, da validação e da aplicação, e nenhum subagente recebe a fonte nova como fonte delas.
 3. **Retomar:** leia `modos/estudar.md` e siga "Retomar".
@@ -125,7 +125,7 @@ Caminhos relativos a `estudo/`.
 | Vereditos da conferência e das refutações | `reasoning/reviews.md` |
 | Descobertas (seção 11, item 4) | `reasoning/discoveries.md` |
 | Código que a fonte mostra | `codigo/` |
-| Guia de implementação | `guia.md` |
+| Guia: explicação e passos, para a pessoa e para a LLM | `guia.html` (em estudo antigo, `guia.md`) |
 | Saída da aula (seção 11) | `courses/lesson-NNN.md` |
 | Banco do autoteste (fim do curso) | `courses/question-bank.md` |
 | Fontes, aulas, status e objetivo do operador | `courses/course-index.md` |

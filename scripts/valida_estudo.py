@@ -2,7 +2,7 @@
 """Confere a estrutura de um `estudo/`: índice, IDs, grafo, evidências e, com LNN, a aula.
 
 Uso: python3 valida_estudo.py <pasta estudo> [LNN]
-Sem LNN: índice, registros, grafo, citações e guia do estudo inteiro.
+Sem LNN: índice, registros, grafo, citações e guia.html do estudo inteiro.
 Com LNN: em vez do guia, o formato do lesson-NNN.md, o mapa de cobertura e as conferências dessa aula.
 Uma linha por problema (`erro: …` ou `aviso: …`); sai com 1 se houver erro. Só lê.
 Não confere o sentido: se o registro diz o que a fonte diz é trabalho do conferente.
@@ -126,7 +126,7 @@ def confere_grafo(estudo, ids, erro, aviso):
 def confere_citacoes(estudo, ids, aulas, fontes, erro):
     arquivos = [a for p in ("knowledge", "reasoning", "applications") for a in sorted((estudo / p).glob("*.md"))
                 if a.name != "reviews.md"]
-    arquivos += sorted((estudo / "courses").glob("lesson-*.md")) + [estudo / "memory/master-knowledge.md", estudo / "guia.md"]
+    arquivos += sorted((estudo / "courses").glob("lesson-*.md")) + [estudo / "memory/master-knowledge.md"]
     for arq in arquivos:
         for n, l in enumerate(linhas(arq), 1):
             onde = f"{arq.relative_to(estudo)}:{n}"
@@ -134,27 +134,24 @@ def confere_citacoes(estudo, ids, aulas, fontes, erro):
                 erro(f"{onde}: cita {i}, que não existe")
             for f in sorted(set(re.findall(r"\[(L\d{2,}|B\d+)\b", l)) - set(aulas) - fontes):
                 erro(f"{onde}: evidência em {f}, que não está no índice")
-            for c in sorted(set(re.findall(r"\bcodigo/[\w.-]*\w", l))):
+            for c in sorted(set(re.findall(r"\bcodigo/[\w./-]*\w", l))):
                 if not (estudo / c).is_file():
                     erro(f"{onde}: cita {c}, que não existe")
 
 
-def confere_guia(estudo, ids, aviso):
-    guia = "\n".join(linhas(estudo / "guia.md"))
-    for i in sorted(ids - set(re.findall(ID, guia))) if guia else ():
-        if i.startswith("MET"):
-            aviso(f"guia: {i} não está em nenhum passo nem em `## Fora do guia`")
-    passo, fazer, sem = None, False, Counter()
-    for l in guia.split("\n"):
-        if l.startswith("#"):
-            m = re.match(r"## (G\d+)", l)
-            passo, fazer = m and m[1], False
-        elif l.startswith("- "):
-            fazer = l.startswith("- Fazer:")
-        if passo and fazer and re.search(ID, l) and "INFERÊNCIA" not in l and not re.search(r"\[(L\d|B\d|EXT)", l):
-            sem[passo] += 1
-    for p, q in sem.items():
-        aviso(f"guia: {p}: {q} linha(s) de Fazer com ID e sem localizador da fonte")
+def confere_guia(estudo, erro, aviso):
+    guia, antigo = estudo / "guia.html", estudo / "guia.md"
+    if not guia.is_file():
+        if antigo.is_file():
+            aviso("guia: guia.md é do formato anterior; vale até o operador pedir o guia.html")
+        return
+    if antigo.is_file():
+        fazendo = "**Em andamento:** guia" in "\n".join(linhas(estudo / "courses/course-index.md"))
+        (aviso if fazendo else erro)("guia: guia.md e guia.html juntos; o guia.md sai no commit `guia`")
+    from confere_guia import confere  # aqui: aquele módulo importa este
+    for l in confere(guia.read_text(encoding="utf-8"), estudo, estudo)[0]:
+        nivel, texto = l.split(": ", 1)
+        (erro if nivel == "erro" else aviso)(f"guia: {texto}")
 
 
 def confere_mapa(ls, erro):
@@ -231,7 +228,7 @@ def valida(estudo, lnn=None):
             erro(f"índice: {lnn} não existe")
         confere_aula(estudo, lnn, status.get(lnn), erro, aviso)
     else:
-        confere_guia(estudo, ids, aviso)
+        confere_guia(estudo, erro, aviso)
     return saida
 
 

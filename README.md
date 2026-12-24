@@ -1,6 +1,6 @@
 # Cognitive Learning Engine
 
-Skill para agentes de IA que estuda um curso em vídeo ou um livro técnico e escreve um guia para você construir o que ele ensina. Depois, o agente segue o guia, confere o seu projeto e tira dúvidas, citando a fonte.
+Skill para agentes de IA que estuda um curso em vídeo ou um livro técnico e escreve um guia detalhado, que você lê para entender e uma IA segue para construir o que ele ensina. Depois, o agente segue o guia, confere o seu projeto e tira dúvidas, citando a fonte.
 
 **Versão beta.** As instruções estão em português; o estudo é escrito na língua em que você fala com o agente.
 
@@ -10,7 +10,7 @@ Skill para agentes de IA que estuda um curso em vídeo ou um livro técnico e es
 
 1. **Estuda** uma aula ou capítulo por vez e registra conceitos, métodos, código, contradições e lacunas, com o tempo do vídeo ou a seção do livro.
 2. **Confere** cada aula com um subagente que lê só os registros e a fonte, e procura erros e omissões.
-3. **Gera um guia** (`estudo/guia.md`) com os passos na ordem de execução e uma verificação em cada um.
+3. **Gera o guia** (`estudo/guia.html`): uma página só, em linguagem simples, com a explicação, os passos na ordem de execução, o código e uma verificação em cada passo, conferida contra a fonte.
 4. **Responde dúvidas** e **valida uma implementação** contra o que a fonte ensina.
 
 Tudo fica em `estudo/`, dentro da pasta do curso, num repositório git próprio.
@@ -46,6 +46,7 @@ Para estudar, a skill também usa estas ferramentas, sem nenhum pacote Python a 
 | Vídeo | `ffmpeg` |
 | PDF | `pdfinfo`, `pdftotext` e `pdftoppm` (pacote Poppler); `tesseract` só para livro escaneado |
 | EPUB | `unzip` |
+| Ver o guia antes de entregar (opcional) | Um navegador que o agente consiga abrir |
 
 No Windows, use o [WSL2](https://learn.microsoft.com/pt-br/windows/wsl/install), com o agente, a skill e estas ferramentas instalados dentro dele. Ainda não foi testado.
 
@@ -74,7 +75,7 @@ Os subagentes não falam entre si: o agente do seu chat chama cada um, entrega s
 - **Consumo:** cada aula usa de um a quatro subagentes, no máximo dois ao mesmo tempo. Num curso longo, comece por poucas aulas.
 - **Agente:** desenvolvida e usada no omp, com um subagente chamado `task`. Não foi testada em outros agentes; sem subagentes, ela pede que você abra as conferências.
 - **Modelo:** a skill não fixa nenhum. Quem estuda é o modelo do seu chat; o dos subagentes depende do seu agente (no Claude Code e no Codex, em geral, é o mesmo do chat). Escolha modelos que enxerguem imagens. Se puder, use no conferente um modelo diferente do chat (para fixá-lo sem mudar o `task`, crie no seu agente um subagente chamado `conferente-estudo` com esse modelo): se for o mesmo, a skill avisa e pergunta antes de conferir. O modelo de cada conferência fica anotado em `estudo/reasoning/reviews.md`, e a skill avisa se o seu agente trocar de modelo sozinho.
-- **Testado nesta versão:** um estudo de livros em EPUB, do início ao guia. Cursos em vídeo foram estudados em versões anteriores; PDF, cursos muito longos e a guarda do código das aulas ainda não foram testados nesta.
+- **Testado nesta versão:** um estudo de livros em EPUB, do início ao guia. O guia em página única foi gerado e conferido em dois cursos em vídeo já estudados, de 84 e 88 aulas; em livro, ainda não. PDF ainda não foi testado nesta.
 - **Conferência não é garantia:** o que mudou depois dela fica marcado `não conferido`.
 - **FragmentAI**, citado nas instruções, é um conversor de EPUB do autor, ainda não publicado. Você não precisa dele: a skill lê o EPUB direto.
 
@@ -90,7 +91,7 @@ Quem só usa a skill pode pular esta parte. Se você alterou algum arquivo de `s
 for t in scripts/test_*.py; do python3 "$t"; done
 ```
 
-O comando roda os três testes, um depois do outro. Cada um que passa mostra `ok`; se algum falhar, aparece o erro. Eles testam só os scripts, sem chamar nenhuma IA.
+O comando roda os quatro testes, um depois do outro. Cada um que passa mostra `ok`; se algum falhar, aparece o erro. Eles testam só os scripts, sem chamar nenhuma IA.
 
 ## Licença
 

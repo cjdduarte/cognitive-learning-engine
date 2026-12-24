@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{Título}}</title>
+<!-- Para uma LLM: esta página basta para fazer o trabalho; leia <header>, `#aberto` e os quadros, e a parte de cada quadro quando precisar do porquê. Execute os quadros `class="fazer"` em ordem (G01, G02…) e só avance com o `pronto` verdadeiro. `class="fonte"` com `data-ev` é a evidência na fonte. `class="nossa"` e `class="fora"` não são da fonte. Pergunte ao operador, de uma vez, as decisões de "antes do G01"; as outras, no quadro delas. `data-ids` e `data-id` são registros do estudo. -->
+<style>
+:root{--papel:#fbfbf8;--tinta:#1c2628;--fraca:#5b686b;--fio:#d9dedb;--nota:#eef3f1;--sobe:#0f766e;--desce:#c2452d;--nivel:#a16c07;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--papel:#141a1b;--tinta:#e6ebe8;--fraca:#9fadac;--fio:#334042;--nota:#1b2626;--sobe:#4fc3b5;--desce:#f08a70;--nivel:#e0b04a}}
+*{box-sizing:border-box}
+html{font-size:112.5%;scroll-behavior:smooth}
+body{margin:0 auto;max-width:43rem;padding:2.5rem 1.25rem 4rem;background:var(--papel);color:var(--tinta);font-family:"Noto Serif",Charter,Georgia,serif;line-height:1.6}
+h1{font-size:2.1rem;line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.2;margin:.4rem 0 1rem;text-wrap:balance}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p,ul,ol{margin:.7rem 0}li{margin:.35rem 0}
+a{color:var(--sobe);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid var(--nivel);outline-offset:2px}
+.sub{font-size:1.12rem;color:var(--fraca)}
+section{margin-top:4rem;border-top:2px solid var(--tinta);padding-top:.5rem}
+.indice{font:.88rem/1.45 system-ui,sans-serif;margin:2rem 0}
+.indice ol{padding-left:1.5rem}.indice a{text-decoration:none}
+.fonte{font:500 .68rem/1 system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:var(--fraca);border-bottom:1px solid var(--fio);margin-left:.4em}
+a.fonte:hover{color:var(--sobe);border-color:var(--sobe)}
+aside{background:var(--nota);padding:.7rem 1rem;margin:1.1rem 0;font-size:.94rem;border-radius:4px;border-left:4px solid var(--fraca)}
+li.nossa,p.nossa,span.nossa{font-style:italic}
+aside.fora{border-color:var(--nivel)}
+aside>b:first-child{font:600 .78rem/1.4 system-ui,sans-serif;display:block;color:var(--fraca)}
+.rola{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+caption{text-align:left;color:var(--fraca);padding-bottom:.4rem}
+th{font:600 .78rem/1.4 system-ui,sans-serif;text-align:left;color:var(--fraca)}
+th,td{padding:.45rem .75rem .45rem 0;border-bottom:1px solid var(--fio);vertical-align:top}
+td:first-child{font-weight:600}
+figure{margin:1.6rem 0}figure svg,figure img{display:block;width:100%;height:auto}figure svg{max-width:29rem}
+figcaption{font-size:.86rem;color:var(--fraca);margin-top:.4rem}
+.marcar{list-style:none;padding-left:0}.marcar li::before{content:"☐ "}
+dt{font-weight:600;margin-top:.7rem}dd{margin:0 0 0 1.2rem}
+pre{overflow-x:auto;background:var(--nota);padding:.7rem 1rem;border-radius:4px;font-size:.82rem;line-height:1.5}code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}pre code{font-size:1em}:not(pre)>code{overflow-wrap:anywhere}
+.fazer{border:1px solid var(--sobe);border-radius:4px;padding:.2rem 1rem .4rem;margin:1.6rem 0}.fazer h3{margin:.8rem 0 .4rem;color:var(--sobe)}summary{cursor:pointer;font:600 .85rem/1.5 system-ui,sans-serif}
+/* classes para SVG: texto, linhas e áreas com as cores da página, no claro e no escuro */
+svg text{font:500 12.5px system-ui,sans-serif;fill:var(--tinta)}
+svg .linha{stroke:var(--fraca);stroke-width:1.4;fill:none}svg .tracejada{stroke-dasharray:6 4}
+svg .bom{stroke:var(--sobe);stroke-width:2;fill:none}svg .ruim{stroke:var(--desce);stroke-width:2;fill:none}svg .chave{stroke:var(--nivel);stroke-width:2;fill:none}
+svg text.bom{fill:var(--sobe);stroke:none}svg text.ruim{fill:var(--desce);stroke:none}svg text.chave{fill:var(--nivel);stroke:none}svg text.linha{fill:var(--fraca);stroke:none}
+svg .cheio-bom{fill:var(--sobe)}svg .cheio-ruim{fill:var(--desce)}svg .cheio-chave{fill:var(--nivel)}svg .area{opacity:.14}
+@media (min-width:1180px){body{max-width:none;display:grid;grid-template-columns:15rem 43rem;column-gap:3rem;justify-content:center}header,main{grid-column:2}.indice{grid-column:1;grid-row:1/span 2;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;margin:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{display:block;max-width:none;padding:0}a{color:inherit;text-decoration:none}table,figure,aside,.fazer{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>{{Título}}</h1>
+<p class="sub">{{Fonte e autor, em uma linha.}}</p>
+<p>{{O que o guia cobre e por onde começar.}}</p>
+<p>{{Aulas que ficaram fora do estudo e o que se perde sem elas; apague esta linha se não houver.}}</p>
+<p><b>Como seguir.</b> Leia as partes na ordem. Os quadros numerados (G01, G02…) são o que fazer: só passe ao seguinte quando o “Pronto quando” for verdade. Antes do G01, leia <a href="#aberto">O que a fonte deixa em aberto</a> e tome as decisões da lista “antes do G01”: elas mudam o que se constrói. Cada afirmação traz o lugar da fonte. O que não é dela está marcado: “Do estudo”, num passo, e as caixas <b>Leitura nossa</b>, que é conclusão do estudo, e <b>De fora</b>, que é pesquisa ou teste feito à parte.</p>
+</header>
+<nav class="indice" aria-label="Índice"><b>Índice</b><ol>
+<li><a href="#resumo">Em um minuto</a></li>
+<li><a href="#caso">{{Um caso do começo ao fim}}</a></li>
+<li><a href="#p1">{{Pergunta que a parte responde}}</a></li>
+<li><a href="#rotina">Rotina</a></li>
+<li><a href="#aberto">O que a fonte deixa em aberto</a></li>
+<li><a href="#fora">O que ficou fora deste guia</a></li>
+<li><a href="#glossario">Glossário</a></li>
+</ol></nav>
+<main>
+
+<section id="resumo"><h2>1. Em um minuto</h2>
+<ul>
+<li><b>{{Ideia.}}</b> {{Uma frase.}}<a class="fonte" data-ev="{{L01 00:00}}" href="{{../arquivo.mp4#t=0}}">{{aula 1}}</a></li>
+</ul>
+</section>
+
+<section id="caso"><h2>2. {{Um caso do começo ao fim}}</h2>
+<ol>
+<li><b>{{Passo.}}</b> {{O que acontece, com os números da fonte.}}<span class="fonte" data-ev="{{B1 cap.1 §1.1}}">{{§1.1, p. 1}}</span></li>
+</ol>
+</section>
+
+<section id="p1"><h2>3. {{Pergunta que a parte responde}}</h2>
+<h3>{{Subtítulo}}</h3>
+<p>{{Texto.}}</p>
+<div class="rola"><table><thead><tr><th>{{Coluna}}</th><th>{{Coluna}}</th></tr></thead><tbody><tr><td>{{…}}</td><td>{{…}}</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 400 220" role="img" aria-label="{{O que o desenho mostra}}"></svg><figcaption>Desenho nosso. {{Legenda.}}</figcaption></figure>
+<div class="fazer" id="G01" data-ids="{{MET-001}}"><h3>G01. {{O que fica pronto}}</h3>
+<p class="precisa"><b>Precisa de:</b> {{o que já tem de existir, e a parte que o produz}}</p>
+<ol><li>{{Ação, com o valor exato e a condição.}}<span class="fonte" data-ev="{{L01 00:00}}">{{aula 1}}</span></li>
+<li class="nossa">Do estudo: {{valor, condição ou decisão que a fonte não dá, e o motivo.}}</li></ol>
+<details class="nossa"><summary>Recomendado: {{arquivo do estudo}}</summary><pre><code>{{código inteiro, igual a codigo/estudo/}}</code></pre></details>
+<details><summary>Forma da fonte: {{arquivo}}</summary><pre><code>{{código inteiro, igual a codigo/}}</code></pre></details>
+<p class="pronto"><b>Pronto quando:</b> {{o que rodar ou olhar, e o resultado esperado}}</p>
+<p><b>Se der errado:</b> {{sintoma e o que fazer}}</p></div>
+<aside class="nossa"><b>Leitura nossa</b>{{Conclusão do estudo.}}</aside>
+<aside class="fora"><b>De fora</b>{{Pesquisa ou teste, com a origem.}}</aside>
+</section>
+
+<section id="rotina"><h2>4. Rotina</h2>
+<h3>{{Momento}}</h3>
+<ul class="marcar"><li>{{Item}}</li></ul>
+</section>
+
+<section id="aberto"><h2>5. O que a fonte deixa em aberto</h2>
+<p>O que falta abaixo falta na própria fonte, não no guia: são decisões que ficam com você.</p>
+<h3>Decisões antes do G01</h3>
+<div class="rola"><table><thead><tr><th>Decisão</th><th>Quadro</th><th>Sugestão do estudo</th></tr></thead><tbody><tr><td>{{Decisão}}</td><td>{{G04}}</td><td>{{Sugestão}}</td></tr></tbody></table></div>
+<h3>Decisões no quadro</h3>
+<ul><li data-id="{{LAC-002}}">{{Decisão que depende de um resultado, o quadro dela e a sugestão do estudo.}}</li></ul>
+<h3>O que ela não diz</h3>
+<ul><li data-id="{{LAC-001}}">{{Item, e o que se decide.}} <span class="nossa">{{Recomendação do estudo (inferência).}}</span></li></ul>
+<h3>Onde ela se contradiz</h3>
+<ul><li data-id="{{CTR-001}}">{{Item, com a leitura mais coerente.}}</li></ul>
+</section>
+
+<section id="fora"><h2>6. O que ficou fora deste guia</h2>
+<ul><li data-id="{{MET-002}}">{{Método e motivo.}}</li></ul>
+</section>
+
+<section id="glossario"><h2>7. Glossário</h2>
+<dl><dt>{{Termo}}</dt><dd>{{Uma linha.}}</dd></dl>
+</section>
+
+</main>
+</body>
+</html>
