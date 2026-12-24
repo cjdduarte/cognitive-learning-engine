@@ -6,7 +6,7 @@ Skill para agentes de IA que estuda um curso em vídeo ou um livro técnico e es
 
 ## O que ela faz
 
-![Fluxo da skill: você traz um curso em vídeo ou livro e o seu objetivo; para cada aula, ela estuda, registra, confere com outro agente e corrige; o resultado é uma base de conhecimento e um guia, que o agente usa para implementar, validar e tirar dúvidas.](docs/fluxo.svg)
+![Fluxo da skill: você traz um curso em vídeo ou livro e o seu objetivo; para cada aula, ela estuda, registra, confere com outro agente e corrige; o resultado é uma base de conhecimento e um guia numa página só, conferido contra a fonte, que você lê para aprender e o agente usa para implementar, validar e tirar dúvidas.](docs/fluxo.svg)
 
 1. **Estuda** uma aula ou capítulo por vez e registra conceitos, métodos, código, contradições e lacunas, com o tempo do vídeo ou a seção do livro.
 2. **Confere** cada aula com um subagente que lê só os registros e a fonte, e procura erros e omissões.
@@ -60,7 +60,11 @@ Confira o resultado e o consumo. Se gostar, abra uma sessão nova na mesma pasta
 
 > Use a skill cognitive-learning-engine e continue o estudo. Estude todas as aulas que ajudem no meu objetivo, uma por vez, até não restar pendente, e depois gere o guia.
 
-Outros pedidos: "continue o estudo", "o que o curso diz sobre X?", "valide este projeto contra o curso", "aplique ao projeto `<caminho>`".
+Se o estudo terminar sem você ter pedido o guia, a skill diz o custo e pergunta se quer gerá-lo. O guia é um arquivo HTML: abra no navegador ou entregue a outra IA.
+
+Um estudo feito numa versão anterior tem um `guia.md`, que continua valendo. Para trocar pelo guia novo, peça "gere o guia": a skill diz o custo e só troca se você aceitar.
+
+Outros pedidos: "continue o estudo", "gere o guia", "o que o curso diz sobre X?", "valide este projeto contra o curso", "aplique ao projeto `<caminho>`".
 
 Em vídeo, o agente não assiste ao arquivo inteiro: lê a legenda e tira do vídeo até 20 imagens por aula, com o `ffmpeg`. Você não precisa exportar nada. Se já tiver imagens exportadas, a skill também as usa, no formato `Aula 1/frame_001_0090.00s.jpg` (o segundo do vídeo vem no fim do nome).
 
@@ -68,11 +72,11 @@ Em vídeo, o agente não assiste ao arquivo inteiro: lê a legenda e tira do ví
 
 Os subagentes não falam entre si: o agente do seu chat chama cada um, entrega só o material necessário e recebe o resultado. Assim, quem confere trabalha sem ver a conversa de quem escreveu. Esse isolamento é uma instrução da skill, não um bloqueio técnico.
 
-![Conversa entre os agentes: você fala com o agente principal, o único que grava no estudo. Em cada aula, ele chama o conferente. No autoteste, opcional, chama gerador, filtro, respondedor e juiz. Ao aplicar o estudo a um projeto, chama o refutador. Nenhum subagente fala com outro, e no máximo dois trabalham ao mesmo tempo.](docs/agentes.svg)
+![Conversa entre os agentes: você fala com o agente principal, o único que grava no estudo. Em cada aula e, no fim, no guia, ele chama o conferente. No autoteste, opcional, chama gerador, filtro, respondedor e juiz. Ao aplicar o estudo a um projeto, chama o refutador. Nenhum subagente fala com outro, e no máximo dois trabalham ao mesmo tempo.](docs/agentes.svg)
 
 ## Limites
 
-- **Consumo:** cada aula usa de um a quatro subagentes, no máximo dois ao mesmo tempo. Num curso longo, comece por poucas aulas.
+- **Consumo:** cada aula usa de um a quatro subagentes, no máximo dois ao mesmo tempo. O guia usa em geral mais um ou dois, para a conferência, e é longo: num curso grande, escrevê-lo e conferi-lo é a etapa que mais consome de uma vez. Num curso longo, comece por poucas aulas.
 - **Agente:** desenvolvida e usada no omp, com um subagente chamado `task`. Não foi testada em outros agentes; sem subagentes, ela pede que você abra as conferências.
 - **Modelo:** a skill não fixa nenhum. Quem estuda é o modelo do seu chat; o dos subagentes depende do seu agente (no Claude Code e no Codex, em geral, é o mesmo do chat). Escolha modelos que enxerguem imagens. Se puder, use no conferente um modelo diferente do chat (para fixá-lo sem mudar o `task`, crie no seu agente um subagente chamado `conferente-estudo` com esse modelo): se for o mesmo, a skill avisa e pergunta antes de conferir. O modelo de cada conferência fica anotado em `estudo/reasoning/reviews.md`, e a skill avisa se o seu agente trocar de modelo sozinho.
 - **Testado nesta versão:** um estudo de livros em EPUB, do início ao guia. O guia em página única foi gerado e conferido em dois cursos em vídeo já estudados, de 84 e 88 aulas; em livro, ainda não. PDF ainda não foi testado nesta.

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 990" width="1000" height="990" role="img" aria-labelledby="title desc" xml:lang="pt-BR">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1018" width="1000" height="1018" role="img" aria-labelledby="title desc" xml:lang="pt-BR">
   <title id="title">Cognitive Learning Engine — Do estudo ao projeto</title>
-  <desc id="desc">Você fornece um curso em vídeo com legendas ou um livro técnico em PDF ou EPUB e diz o que quer construir. A cada aula ou capítulo, o agente estuda, registra as afirmações com as fontes, recebe a revisão de outro agente, corrige e salva. Da base de conhecimento surge um guia de construção. O agente pode implementar, validar o projeto e responder a dúvidas citando a fonte.</desc>
+  <desc id="desc">Você fornece um curso em vídeo com legendas ou um livro técnico em PDF ou EPUB e diz o que quer construir. A cada aula ou capítulo, o agente estuda, registra as afirmações com as fontes, recebe a revisão de outro agente, corrige e salva. Da base de conhecimento surge um guia numa página só, conferido contra a fonte, com a explicação para você ler e os passos para a IA seguir. Com isso, você aprende lendo o guia, e o agente implementa, valida o projeto e responde a dúvidas citando a fonte.</desc>
   <style>
     text{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans",Arial,sans-serif;font-size:18px;fill:#fbf9ef}
     .label{font-size:15px;font-weight:750;letter-spacing:2px;fill:#88ead2}
@@ -15,7 +15,7 @@
     <path id="star" d="M0-12Q1-1 12 0Q1 1 0 12Q-1 1-12 0Q-1-1 0-12"/>
     <path id="arrow" d="M0 0h104m-8-7 8 7-8 7" stroke="#8794b5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </defs>
-  <rect width="1000" height="990" rx="28" fill="#151d36"/>
+  <rect width="1000" height="1018" rx="28" fill="#151d36"/>
   <g transform="translate(44 33)">
     <use href="#star" fill="#88ead2"/>
     <text x="23" y="6" class="label">COGNITIVE LEARNING ENGINE</text>
@@ -89,24 +89,26 @@
     <text x="500" y="586" style="font-weight:700;fill:#88ead2">Próxima aula ou capítulo</text>
   </g>
   <g class="dark">
-    <path d="M30 638q0-20 20-20h265q12 0 20 10l18 23h597q20 0 20 20v128q0 20-20 20H50q-20 0-20-20Z" fill="#c9bafa"/>
-    <path d="M30 669h940v130q0 20-20 20H50q-20 0-20-20Z" fill="#e3dcff"/>
+    <path d="M30 638q0-20 20-20h265q12 0 20 10l18 23h597q20 0 20 20v156q0 20-20 20H50q-20 0-20-20Z" fill="#c9bafa"/>
+    <path d="M30 669h940v158q0 20-20 20H50q-20 0-20-20Z" fill="#e3dcff"/>
     <path d="M56 633h10l5 5h13v15H56Z" class="ink"/>
     <text x="98" y="650" style="font-size:20px;font-weight:750">Na pasta do curso</text>
     <text x="56" y="706" class="head">Base de conhecimento</text>
     <text x="56" y="742">Conceitos, métodos e código,</text><text x="56" y="769">além de contradições e lacunas</text><text x="56" y="796">do material.</text>
-    <circle cx="493" cy="744" r="26" fill="#c9bafa"/>
-    <path d="M480 744h26m-10-10 10 10-10 10" class="ink"/>
-    <text x="553" y="706" class="head">Guia passo a passo</text>
-    <text x="553" y="742">A partir da base, o agente organiza</text><text x="553" y="769">os passos na ordem de construção,</text><text x="553" y="796">com uma verificação em cada um.</text>
+    <circle cx="493" cy="757" r="26" fill="#c9bafa"/>
+    <path d="M480 757h26m-10-10 10 10-10 10" class="ink"/>
+    <text x="553" y="706" class="head">Guia numa página só</text>
+    <text x="553" y="742">A explicação, para você ler, e os</text><text x="553" y="769">passos com código, para a IA seguir.</text><text x="553" y="796">Outro agente confere o guia com</text><text x="553" y="823">a fonte antes da entrega.</text>
   </g>
-  <text x="44" y="867" class="head">Com isso, o agente pode</text>
+  <text x="44" y="895" class="head">Com isso, você e o agente podem</text>
   <g class="light">
-    <path d="m57 906-12 12 12 12m20-24 12 12-12 12m-5-29-10 34"/>
-    <path d="m331 903 18-6 18 6v13q0 15-18 22-18-7-18-22Z M341 916l6 6 11-13"/>
-    <path d="M652 899h26q7 0 7 7v17q0 7-7 7h-17l-14 10v-11q-4-1-4-6v-17q0-7 9-7Z M659 911a5 5 0 1 1 7 5q-2 1-2 3m0 5v.3"/>
+    <path d="M69 935q-11-8-24-6v26q13-2 24 6q11-8 24-6v-26q-13-2-24 6Zm0 0v26"/>
+    <path d="m284 934-12 12 12 12m20-24 12 12-12 12m-5-29-10 34"/>
+    <path d="m502 931 18-6 18 6v13q0 15-18 22-18-7-18-22Z M512 944l6 6 11-13"/>
+    <path d="M764 927h26q7 0 7 7v17q0 7-7 7h-17l-14 10v-11q-4-1-4-6v-17q0-7 9-7Z M771 939a5 5 0 1 1 7 5q-2 1-2 3m0 5v.3"/>
   </g>
-  <text x="106" y="919" class="bold">Implementar</text><text x="106" y="947" class="muted">seguindo o guia.</text>
-  <text x="386" y="919" class="bold">Validar o projeto</text><text x="386" y="947" class="muted">com base na fonte.</text>
-  <text x="705" y="919" class="bold">Tirar dúvidas</text><text x="705" y="947" class="muted">citando a fonte.</text>
+  <text x="107" y="947" class="bold">Aprender</text><text x="107" y="975" class="muted">lendo o guia.</text>
+  <text x="332" y="947" class="bold">Implementar</text><text x="332" y="975" class="muted">seguindo o guia.</text>
+  <text x="554" y="947" class="bold">Validar o projeto</text><text x="554" y="975" class="muted">com base na fonte.</text>
+  <text x="814" y="947" class="bold">Tirar dúvidas</text><text x="814" y="975" class="muted">citando a fonte.</text>
 </svg>

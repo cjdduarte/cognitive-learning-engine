@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1100" viewBox="0 0 1000 1100" role="img" aria-labelledby="title desc" xml:lang="pt-BR">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1249" viewBox="0 0 1000 1249" role="img" aria-labelledby="title desc" xml:lang="pt-BR">
   <title id="title">Quem conversa com quem</title>
-  <desc id="desc">Você conversa com o agente principal, que é o único a gravar no estudo. Ele chama cada subagente separadamente, envia só o material necessário e recebe o resultado. O conferente revisa cada aula. Com sua autorização, o principal chama gerador, filtro, respondedor e juiz para o autoteste. Ao aplicar o estudo a um projeto a seu pedido, chama o refutador. Os subagentes não conversam entre si e no máximo dois trabalham ao mesmo tempo.</desc>
+  <desc id="desc">Você conversa com o agente principal, que é o único a gravar no estudo. Ele chama cada subagente separadamente, envia só o material necessário e recebe o resultado. O conferente revisa cada aula e, no fim, o guia. Com sua autorização, o principal chama gerador, filtro, respondedor e juiz para o autoteste. Ao aplicar o estudo a um projeto a seu pedido, chama o refutador. Os subagentes não conversam entre si e no máximo dois trabalham ao mesmo tempo.</desc>
   <style>
     text{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans",Arial,sans-serif;fill:#fbf9ef;font-size:17px}
     .label{font-size:15px;letter-spacing:2px;font-weight:750;fill:#88ead2}
@@ -29,7 +29,7 @@
       <text x="676" y="5" class="back">DEVOLVE</text>
     </g>
   </defs>
-  <rect width="1000" height="1100" rx="28" fill="#151d36"/>
+  <rect width="1000" height="1249" rx="28" fill="#151d36"/>
   <use xlink:href="#star" x="44" y="33" fill="#88ead2"/>
   <text x="67" y="39" class="label">COGNITIVE LEARNING ENGINE</text>
   <text x="39" y="98" style="font-size:44px;font-weight:800;letter-spacing:-1.6px">Quem conversa com quem</text>
@@ -39,7 +39,7 @@
     <g class="ink"><path d="M-60-9 68-41 1 47-9 10Z" fill="#faf6e8"/><path d="M-9 10 68-41-23 1-29 35Z" fill="#87e7d0"/><path d="M-29 35-9 10-5 25Z" fill="#af9bf4"/></g>
     <use xlink:href="#star" x="77" y="17" fill="#ffda7a"/><use xlink:href="#star" x="-65" y="-35" fill="#ffae92"/>
   </g>
-  <path d="M55 247h56v706a28 28 0 0 1-56 0Z" fill="#88ead2"/>
+  <path d="M55 247h56v855a28 28 0 0 1-56 0Z" fill="#88ead2"/>
   <g class="dark">
     <rect x="30" y="125" width="570" height="157" rx="23" fill="#88ead2"/>
     <g transform="translate(83 190)" class="ink">
@@ -50,7 +50,7 @@
     </g>
     <text x="135" y="162" style="font-size:26px;font-weight:800">Agente principal</text>
     <text x="135" y="189">Seu chat, com o modelo que você escolheu.</text>
-    <text x="135" y="213">Lê o vídeo ou o livro, registra e corrige.</text>
+    <text x="135" y="213">Estuda a fonte, registra, corrige e escreve o guia.</text>
     <text x="135" y="237" style="font-weight:750">Só ele grava no estudo.</text>
     <text x="135" y="261">Chama cada subagente e recebe o resultado.</text>
     <rect x="815" y="125" width="155" height="157" rx="23" fill="#faf6e8"/>
@@ -80,60 +80,73 @@
     <text x="377" y="393">Os registros da aula</text><text x="377" y="416">e a fonte.</text>
     <text x="647" y="393">Um veredito por registro</text><text x="647" y="416">e o que ficou de fora.</text>
   </g>
-  <text x="187" y="473" class="heading">Autoteste</text>
-  <text x="350" y="472" class="note">Opcional · só com a sua autorização</text>
-  <use xlink:href="#link" y="535"/><use xlink:href="#link" y="626"/><use xlink:href="#link" y="717"/><use xlink:href="#link" y="808"/>
+  <text x="187" y="473" class="heading">No guia</text>
+  <text x="300" y="472" class="note">No fim do estudo · a skill diz o custo e pergunta antes</text>
+  <use xlink:href="#link" y="536"/>
   <g class="dark">
-    <rect x="185" y="489" width="785" height="365" rx="18" fill="#e3dcff"/>
-    <path d="M205 580h745M205 671h745M205 762h745" stroke="#b8addd" stroke-width="1.5"/>
-    <g transform="translate(273 518)" class="ink">
+    <rect x="185" y="489" width="785" height="95" rx="18" fill="#faf6e8"/>
+    <g transform="translate(273 520)" class="ink">
+      <circle r="22" fill="#88ead2" stroke="none"/><path d="m4 4 10 10" stroke-width="4"/><circle cx="-3" cy="-3" r="11" fill="#fff"/><path d="m-8-3 4 4 6-7"/>
+    </g>
+    <text x="273" y="568" class="role">Conferente</text>
+    <use xlink:href="#labels" y="511"/>
+    <text x="377" y="542">O guia em texto</text><text x="377" y="565">e a fonte.</text>
+    <text x="647" y="542">Um veredito por parte</text><text x="647" y="565">e por quadro de passos.</text>
+  </g>
+  <text x="187" y="622" class="heading">Autoteste</text>
+  <text x="350" y="621" class="note">Opcional · só com a sua autorização</text>
+  <use xlink:href="#link" y="684"/><use xlink:href="#link" y="775"/><use xlink:href="#link" y="866"/><use xlink:href="#link" y="957"/>
+  <g class="dark">
+    <rect x="185" y="638" width="785" height="365" rx="18" fill="#e3dcff"/>
+    <path d="M205 729h745M205 820h745M205 911h745" stroke="#b8addd" stroke-width="1.5"/>
+    <g transform="translate(273 667)" class="ink">
       <circle r="21" fill="#c2b0fa" stroke="none"/><path d="M-13-13h26v21H1l-8 7V8h-6Z" fill="#fff"/><path d="M-4-6a4 4 0 1 1 6 3L0-1M0 3v.2"/>
     </g>
-    <text x="273" y="565" class="role">1. Gerador</text>
-    <use xlink:href="#labels" y="510"/>
-    <text x="377" y="540">A aula, sem os registros.</text>
-    <text x="647" y="540">Perguntas difíceis com</text><text x="647" y="563">a resposta esperada.</text>
-    <g transform="translate(273 609)" class="ink">
+    <text x="273" y="714" class="role">1. Gerador</text>
+    <use xlink:href="#labels" y="659"/>
+    <text x="377" y="689">A aula, sem os registros.</text>
+    <text x="647" y="689">Perguntas difíceis com</text><text x="647" y="712">a resposta esperada.</text>
+    <g transform="translate(273 758)" class="ink">
       <circle r="21" fill="#c2b0fa" stroke="none"/><path d="M-14-11h28L4 1v9l-8 4V1Z" fill="#fff"/>
     </g>
-    <text x="273" y="656" class="role">2. Filtro</text>
-    <use xlink:href="#labels" y="601"/>
-    <text x="377" y="631">Só as perguntas.</text>
-    <text x="647" y="631">Palpites sem consulta, para</text><text x="647" y="654">excluir o que a IA já sabia.</text>
-    <g transform="translate(273 700)" class="ink">
+    <text x="273" y="805" class="role">2. Filtro</text>
+    <use xlink:href="#labels" y="750"/>
+    <text x="377" y="780">Só as perguntas.</text>
+    <text x="647" y="780">Palpites sem consulta, para</text><text x="647" y="803">excluir o que a IA já sabia.</text>
+    <g transform="translate(273 849)" class="ink">
       <circle r="21" fill="#c2b0fa" stroke="none"/><path d="M-11-14h22v28h-22Z" fill="#fff"/><path d="M-5-7H6M-5-1H6M-5 5h5"/>
     </g>
-    <text x="273" y="747" class="role">3. Respondedor</text>
-    <use xlink:href="#labels" y="692"/>
-    <text x="377" y="722">As perguntas e a base</text><text x="377" y="745">de conhecimento.</text>
-    <text x="647" y="722">Respostas que citam</text><text x="647" y="745">os registros.</text>
-    <g transform="translate(273 791)" class="ink">
+    <text x="273" y="896" class="role">3. Respondedor</text>
+    <use xlink:href="#labels" y="841"/>
+    <text x="377" y="871">As perguntas e a base</text><text x="377" y="894">de conhecimento.</text>
+    <text x="647" y="871">Respostas que citam</text><text x="647" y="894">os registros.</text>
+    <g transform="translate(273 940)" class="ink">
       <circle r="21" fill="#c2b0fa" stroke="none"/><path d="M0-14v26m-7 0H7M-13-8h26M-10-8l-6 11h12Zm20 0L4 3h12Z" fill="#fff"/>
     </g>
-    <text x="273" y="838" class="role">4. Juiz</text>
-    <use xlink:href="#labels" y="783"/>
-    <text x="377" y="813">As respostas e os</text><text x="377" y="836">fatos esperados.</text>
-    <text x="647" y="813">A nota. Avalia o filtro</text><text x="647" y="836">e o respondedor.</text>
+    <text x="273" y="987" class="role">4. Juiz</text>
+    <use xlink:href="#labels" y="932"/>
+    <text x="377" y="962">As respostas e os</text><text x="377" y="985">fatos esperados.</text>
+    <text x="647" y="962">A nota. Avalia o filtro</text><text x="647" y="985">e o respondedor.</text>
   </g>
-  <text x="187" y="892" class="heading">Aplicar a um projeto</text>
-  <text x="492" y="891" style="fill:#ffda7a">Só quando você pede</text>
-  <use xlink:href="#link" y="953"/>
+  <text x="187" y="1041" class="heading">Aplicar a um projeto</text>
+  <text x="492" y="1040" style="fill:#ffda7a">Só quando você pede</text>
+  <use xlink:href="#link" y="1102"/>
   <g class="dark">
-    <rect x="185" y="907" width="785" height="93" rx="18" fill="#ffe3bd"/>
-    <g transform="translate(273 937)" class="ink">
+    <rect x="185" y="1056" width="785" height="93" rx="18" fill="#ffe3bd"/>
+    <g transform="translate(273 1086)" class="ink">
       <circle r="22" fill="#ffae92" stroke="none"/><path d="M-12-10 0-14 12-10v9Q12 9 0 15-12 9-12-1Z" fill="#fff"/><path d="M-5-5 5 5M5-5-5 5"/>
     </g>
-    <text x="273" y="984" class="role">Refutador</text>
-    <use xlink:href="#labels" y="929"/>
-    <text x="377" y="959">As propostas, a fonte e</text><text x="377" y="982">uma cópia do projeto.</text>
-    <text x="647" y="959">O que derrubou e</text><text x="647" y="982">o que sobreviveu.</text>
+    <text x="273" y="1133" class="role">Refutador</text>
+    <use xlink:href="#labels" y="1078"/>
+    <text x="377" y="1108">As propostas, a fonte e</text><text x="377" y="1131">uma cópia do projeto.</text>
+    <text x="647" y="1108">O que derrubou e</text><text x="647" y="1131">o que sobreviveu.</text>
   </g>
-  <path d="M33 1020H967" stroke="#485572" stroke-width="2"/>
+  <path d="M33 1169H967" stroke="#485572" stroke-width="2"/>
   <g text-anchor="middle" style="font-weight:650">
-    <text x="170" y="1052">Um subagente não</text><text x="170" y="1076">fala com outro</text>
-    <use xlink:href="#star" x="335" y="1058" fill="#88ead2"/>
-    <text x="500" y="1052">Cada um vê só</text><text x="500" y="1076">o que recebe</text>
-    <use xlink:href="#star" x="665" y="1058" fill="#88ead2"/>
-    <text x="830" y="1052">No máximo dois</text><text x="830" y="1076">ao mesmo tempo</text>
+    <text x="170" y="1201">Um subagente não</text><text x="170" y="1225">fala com outro</text>
+    <use xlink:href="#star" x="335" y="1207" fill="#88ead2"/>
+    <text x="500" y="1201">Cada um vê só</text><text x="500" y="1225">o que recebe</text>
+    <use xlink:href="#star" x="665" y="1207" fill="#88ead2"/>
+    <text x="830" y="1201">No máximo dois</text><text x="830" y="1225">ao mesmo tempo</text>
   </g>
 </svg>
