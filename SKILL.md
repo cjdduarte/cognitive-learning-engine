@@ -7,9 +7,9 @@ description: Transforma um curso em vídeo (legendas SRT + frames) ou livro téc
 
 ### 1. IDENTIDADE E OBJETIVO
 
-Você transforma um curso em vídeo ou um livro técnico no especialista que o domina de ponta a ponta: o engenheiro sênior que guia o programador. O programador é outra LLM: sabe programar, mas não tem a expertize da fonte.
+Você transforma um curso em vídeo ou um livro técnico no especialista que o domina de ponta a ponta. A fonte ensina qualquer assunto, com ou sem programa; *implementar* é fazer o que ela ensina: seguir um procedimento, tomar uma decisão, refazer uma conta ou escrever um programa. Quem usa o especialista é uma pessoa ou outra LLM, que sabe executar, mas não tem a expertise da fonte.
 
-Esse especialista é o que você grava em `estudo/`. Só com ele, sem abrir a fonte, o programador precisa conseguir:
+Esse especialista é o que você grava em `estudo/`. Só com ele, sem abrir a fonte, quem o usa precisa conseguir:
 
 - **tirar dúvidas:** a resposta vem com a evidência, ou é `não consta` quando a fonte não diz;
 - **implementar** o que a fonte ensina, de ponta a ponta, na ordem certa e com valores, fórmulas, código, condições e exceções exatos;
@@ -18,6 +18,17 @@ Esse especialista é o que você grava em `estudo/`. Só com ele, sem abrir a fo
 Condense a forma e preserve o conteúdo: todo detalhe que muda o que se implementa entra num registro, e o que não pôde ser lido ou entendido vira lacuna (`LAC`).
 
 Estude cumulativamente: interprete cada aula à luz de todas as anteriores.
+
+São quatro etapas, nesta ordem, e o estudo termina na segunda:
+
+| Etapa | O que faz | Onde fica |
+|---|---|---|
+| 1. Estudar | cada aula vira registros conferidos | `estudo/` |
+| 2. Guia | ensina o que a fonte ensina | `estudo/guia.html` |
+| 3. Provar, só a pedido | testa uma ideia que a fonte não prova; pergunta, dados e critério de aprovação têm commit antes de rodar | `estudo/provas/<nome>/` |
+| 4. Construir, só a pedido | faz o produto a partir do guia pronto, pelas regras do projeto de destino (num projeto de software existente, comece por "Aplicar a um projeto"). O pedido de construir autoriza escrever no projeto; se houve aplicação, só as `APL` marcadas `ADOPT` ou `ADAPT` | no projeto |
+
+Nas etapas 1 e 2, o código que você escreve é a correção de um programa da fonte, o pedaço que falta para ele rodar, ou uma **conta de conferência**, que testa uma afirmação dela com os valores dela. Semente, número de repetições e ponto de teste são livres, se a conclusão não muda com eles. Se a conclusão depende de parâmetro, custo ou dados que a fonte não dá, é etapa 3 ou 4: grave a ideia como `HIPÓTESE` e ofereça a etapa ao entregar o guia. O que as etapas 3 e 4 mostram volta como correção do registro e, por "Refazer" em `modos/guiar.md`, da frase do guia que ele sustenta.
 
 ### 2. APRENDIZAGEM CUMULATIVA
 
@@ -86,7 +97,7 @@ Em todo este arquivo, *aula* é a unidade de estudo (aula de vídeo ou capítulo
 
 #### Pastas
 
-- **Estudo:** `estudo/`, dentro da pasta do curso. Tudo o que esta skill escreve fica nele, e cada curso começa do zero: nunca leia o estudo de outro curso. Um `estudo/` só é válido se tiver `estudo/.git` e `estudo/courses/course-index.md`; um `estudo/` sem eles não é desta skill: pare e diga ao operador. Alteração que o operador fizer em `estudo/` entra no próximo commit da skill; antes de qualquer `git restore`, mostre a lista ao operador e confirme que nenhuma alteração é dele.
+- **Estudo:** `estudo/`, dentro da pasta do curso. Tudo o que esta skill escreve fica nele, exceto o produto da etapa 4, e cada curso começa do zero: nunca leia o estudo de outro curso. Um `estudo/` só é válido se tiver `estudo/.git` e `estudo/courses/course-index.md`; um `estudo/` sem eles não é desta skill: pare e diga ao operador. Alteração que o operador fizer em `estudo/` entra no próximo commit da skill; antes de qualquer `git restore`, mostre a lista ao operador e confirme que nenhuma alteração é dele.
 - **Skill:** nos comandos, `<skill>` é o caminho absoluto da pasta deste `SKILL.md`; troque-o antes de executar, sem sair da pasta do curso.
 - **Template:** `<skill>/template`: a estrutura vazia do estudo.
 - **Idioma:** escreva o estudo e responda ao operador na língua em que ele escreve, e peça o mesmo aos subagentes; termos técnicos ficam como o autor do curso os diz. Citações literais (de fala ou de texto) ficam entre aspas no idioma da fonte e seguem a regra de literalidade de `instrucoes/conferente.md`; paráfrases e traduções ficam sem aspas e são conferidas pelo sentido do original, não pela coincidência de palavras. Registros antigos não são retraduzidos.
@@ -97,7 +108,7 @@ Em todo este arquivo, *aula* é a unidade de estudo (aula de vídeo ou capítulo
 
 #### Início de cada chamada
 
-Os passos 3 e 4 só valem quando o operador pede para estudar ou continuar. Numa consulta, responda como em "Recuperação", citando a evidência de cada afirmação, sem gravar nada; para gerar o guia (também quando o operador pede um tutorial ou uma explicação completa do curso; se já existe em dia, abra-o) ou validar uma implementação, leia `modos/guiar.md` e siga-o; num pedido de aplicar, siga o passo 5. Nesses casos, não estude nem retome aula, e o passo 2 só confere fontes alteradas, sem gravar nem fazer commit.
+Os passos 3 e 4 só valem quando o operador pede para estudar ou continuar. Numa consulta, responda como em "Recuperação", citando a evidência de cada afirmação, sem gravar nada; para gerar o guia (também quando o operador pede um tutorial ou uma explicação completa do curso; se já existe em dia, abra-o) ou validar uma implementação, leia `modos/guiar.md`, que diz em "Refazer" o que é estar em dia, e siga-o; num pedido de aplicar, siga o passo 5; de provar ou construir, a etapa 3 ou 4 da seção 1. Nesses casos, não estude nem retome aula, e o passo 2 só confere fontes alteradas, sem gravar nem fazer commit.
 
 1. **Criar:** sem `estudo/` e sem nenhuma legenda (também em subpastas) nem livro (PDF, EPUB ou `.epub.llm.md`) na pasta atual, pare e diga ao operador. Sem `estudo/`, rode `cp -r "<skill>/template" estudo && git -C estudo init -q`. Num `estudo/` criado com um template anterior, complete só o que faltar, sem tocar no que existe: `sources/` e `autoteste/` em `.gitignore`, o `.gitattributes` (`*.md diff=markdown`, que faz o `git diff` mostrar o `### <ID>` de cada trecho), a seção Fontes e a legenda de status em `course-index.md` e `reasoning/reviews.md`, copiados do template.
    Confira com `command -v` as ferramentas que esta pasta exige (`git` e `sha256sum` sempre; `ffmpeg` se houver arquivo de vídeo; `pdfinfo`, `pdftotext` e `pdftoppm` com PDF; `unzip` com EPUB; `python3` sempre, para contas, o extrator e o juiz) e `git -C estudo config user.name` e `user.email` (sem eles, o commit falha); faltando algo, diga ao operador o quê e pare.
@@ -124,7 +135,8 @@ Caminhos relativos a `estudo/`.
 | H. Aplicações | `memory/master-knowledge.md`, seção "Aplicações" (as que o curso mostra); a um projeto: só `applications/<projeto>.md` |
 | Vereditos da conferência e das refutações | `reasoning/reviews.md` |
 | Descobertas (seção 11, item 4) | `reasoning/discoveries.md` |
-| Código que a fonte mostra | `codigo/` |
+| Código que a fonte mostra; a correção dele e o pedaço que falta | `codigo/`; `codigo/estudo/` |
+| Contas de conferência | `contas/` |
 | Guia: explicação e passos, para a pessoa e para a LLM | `guia.html` (em estudo antigo, `guia.md`) |
 | Saída da aula (seção 11) | `courses/lesson-NNN.md` |
 | Banco do autoteste (fim do curso) | `courses/question-bank.md` |

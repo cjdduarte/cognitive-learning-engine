@@ -66,6 +66,7 @@ CASOS = [
     (CON, "[L01 00:10]", "[L07 00:10]", "evidência em L07"),
     (CON, "[L01 00:10]", "[B1 p.3]", "evidência em B1"),
     (CON, "FATO: vale 10", "FATO: vale 10, em `codigo/a.py`", "cita codigo/a.py, que não existe"),
+    (CON, "FATO: vale 10", "FATO: vale 10 [EXT: contas/frete.py em 2026-12-25]", "cita contas/frete.py, que não existe"),
     (GRAFO, "CTR-001 | Valor | x | y\n", "", "CTR-001 sem nó"),
     (GRAFO, None, "LAC-001 | x | y | z\n", "nó LAC-001 sem registro"),
     (GRAFO, None, "CON-002 | x | y | z\n", "nó CON-002 repetido"),
@@ -134,12 +135,12 @@ with tempfile.TemporaryDirectory() as d:
     assert "guia:" not in roda(e, "L01")[1]
     (e / "guia.md").unlink()
     (e / "guia.html").unlink()
-    # arquivo de codigo/ que existe não é erro, nem com ponto final depois do nome
+    # arquivo de codigo/ que existe não é erro, nem com ponto final depois do nome; contas/ de um projeto analisado, também não
     (e / "codigo").mkdir()
     (e / "codigo/a.py").write_text("frete = 10  # [L01 00:10]\n", encoding="utf-8")
     (e / "codigo/estudo").mkdir()
     (e / "codigo/estudo/b.py").write_text("frete = 11\n", encoding="utf-8")
-    acrescenta(e / CON, "FATO: ver codigo/a.py e codigo/estudo/b.py. [L01 00:10]\n")
+    acrescenta(e / CON, "FATO: ver codigo/a.py e codigo/estudo/b.py, e src/contas/models.py:42. [L01 00:10]\n")
     assert roda(e)[0] == 0, roda(e)
     # livro: mapa por seção, sem tempos
     livro = LICAO.split("Limites:")[0] + "Limites: de Intro a Fim\n\n| Trecho | T | IDs |\n|---|---|---|\n| Intro | — | CON-001 |\n"

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Confere a forma do `guia.html` de um estudo: partes, índice, fontes, quadros, código, caixas e lacunas.
 
-Uso: python3 confere_guia.py <pasta estudo> [--texto [<id>…]] [--html <arquivo>]
+Uso: python3 confere_guia.py <pasta estudo> [--html <arquivo>] [--registros] [--texto [<id>…]]
 Uma linha por problema (`erro: …` ou `aviso: …`); sai com 1 se houver erro. Só lê.
 --texto imprime a página em texto, uma unidade por parte e por quadro, com registros e localizadores: serve ao
 conjunto.md do conferente e a quem segue ou valida pelo guia; com ids (`G04 p3`), só essas unidades.
+--registros, junto de --texto, lista no fim o nome e os localizadores dos registros citados nessas unidades.
 Não confere o sentido: se a frase diz o que a fonte diz é trabalho do conferente.
 """
 import re
@@ -133,14 +134,14 @@ def limpo(codigo):
 
 
 def registros(estudo):
-    """Devolve {ID: (localizadores, tem linha Conferência:)}."""
+    """Devolve {ID: (localizadores, tem linha Conferência:, título)}."""
     regs = {}
     for pasta in ("knowledge", "reasoning"):
         for arq in sorted((estudo / pasta).glob("*.md")):
             atual = None
             for l in linhas(arq) if arq.name != "reviews.md" else ():
                 if m := TITULO.match(l):
-                    atual = regs.setdefault(m[1], [set(), False])
+                    atual = regs.setdefault(m[1], [set(), False, l.lstrip("# ").strip()])
                 elif atual:
                     atual[0].update(re.findall(r"\[((?:L\d|B\d|EXT)[^\]]*)\]", l))
                     atual[1] |= bool(CONFERENCIA.match(l))
@@ -167,8 +168,8 @@ def confere(html, estudo, base):
             erro(f"âncora sem destino: {l}")
         elif alvo and not re.match(r"[a-z]+:", alvo) and not (base / alvo).exists():
             erro(f"arquivo que não existe: {alvo}")
-    limpos = {e for evs, conf in regs.values() if not conf for e in evs}
-    todos = {e for evs, _ in regs.values() for e in evs}
+    limpos = {e for evs, conf, _ in regs.values() if not conf for e in evs}
+    todos = {e for evs, _, _ in regs.values() for e in evs}
     for p in pag.partes:
         for evs in p["evs"]:
             if not evs:
@@ -212,6 +213,8 @@ def confere(html, estudo, base):
         erro(f"cita {i}, que não existe")
     if soltos := sorted(i for i in regs if i.startswith("MET") and i not in pag.citados):
         erro(f"{len(soltos)} MET em nenhum quadro ou parte nem em `fora`: {' '.join(soltos)}")
+    if soltos := sorted(i for i in regs if i.startswith(("CON", "TEO")) and i not in pag.citados):
+        aviso(f"{len(soltos)} CON ou TEO em nenhum quadro ou parte nem em `fora`: {' '.join(soltos)}")
     blocos = [limpo(c) for c in pag.codigo]
     for arq in sorted(a for a in (estudo / "codigo").rglob("*") if a.is_file()):
         nosso = "estudo" in arq.relative_to(estudo / "codigo").parts[:-1]
@@ -236,6 +239,8 @@ def main(argv):
         i = argv.index("--html")
         arq = Path(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
+    lista = "--registros" in argv
+    argv = [a for a in argv if a != "--registros"]
     texto = "--texto" in argv
     pedidas = argv[argv.index("--texto") + 1:] if texto else []
     argv = argv[:argv.index("--texto")] if texto else argv
@@ -255,6 +260,12 @@ def main(argv):
         for nome, ids, _ in pag.unidades:
             if not pedidas or nome in pedidas:
                 print(f"### {nome} (conferir){' — registros: ' + ids if ids else ''}\n{pag.texto(nome)}\n")
+        if lista:
+            regs = registros(estudo)
+            citados = {i for nome, ids, _ in pag.unidades if not pedidas or nome in pedidas for i in re.findall(ID, ids)}
+            print("## Registros citados (só leitura)\n")
+            for i in sorted(citados & set(regs)):
+                print(regs[i][2] + "".join(f" [{e}]" for e in sorted(regs[i][0])))
         return
     print("\n".join(saida) or "ok")
     sys.exit(any(l.startswith("erro") for l in saida))

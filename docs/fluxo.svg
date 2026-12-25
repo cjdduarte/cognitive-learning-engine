@@ -53,7 +53,7 @@
     <circle cx="666" cy="216" r="22" fill="#88ead2" stroke="#151d36" stroke-width="2.5"/>
     <path d="M657 216h18m-9-9v18" class="ink"/>
     <text x="714" y="191" class="bold">Seu objetivo</text>
-    <text x="714" y="219">O que você quer</text><text x="714" y="243">construir?</text>
+    <text x="714" y="219">O que você quer</text><text x="714" y="243">aprender ou fazer?</text>
   </g>
   <text x="44" y="323" class="head">Uma aula ou um capítulo por vez</text>
   <path d="M605 315H955" stroke="#485572" stroke-width="2"/>
@@ -98,7 +98,7 @@
     <circle cx="493" cy="757" r="26" fill="#c9bafa"/>
     <path d="M480 757h26m-10-10 10 10-10 10" class="ink"/>
     <text x="553" y="706" class="head">Guia numa página só</text>
-    <text x="553" y="742">A explicação, para você ler, e os</text><text x="553" y="769">passos com código, para a IA seguir.</text><text x="553" y="796">Outro agente confere o guia com</text><text x="553" y="823">a fonte antes da entrega.</text>
+    <text x="553" y="742">A explicação, para você ler, e os</text><text x="553" y="769">passos, para você ou a IA seguir.</text><text x="553" y="796">Outro agente confere o guia com</text><text x="553" y="823">a fonte antes da entrega.</text>
   </g>
   <text x="44" y="895" class="head">Com isso, você e o agente podem</text>
   <g class="light">

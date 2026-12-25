@@ -10,7 +10,7 @@ from confere_guia import confere  # noqa: E402
 
 BOM = """<nav><a href="#resumo">a</a><a href="#p1">b</a><a href="#aberto">c</a><a href="#glossario">d</a></nav><main>
 <section id="resumo"><h2>1. Resumo</h2><p>Vale 10.<a class="fonte" data-ev="L01 00:10" href="a%20b.mp4#t=10">aula 1</a></p></section>
-<section id="p1" data-ids="CON-001"><h2>2. Frete</h2><p>Vale 10.<span class="fonte" data-ev="L01 00:10; L01 00:20">aula 1</span></p>
+<section id="p1" data-ids="CON-001 CON-002"><h2>2. Frete</h2><p>Vale 10.<span class="fonte" data-ev="L01 00:10; L01 00:20">aula 1</span></p>
 <table><tr><td>a</td><td>b</td><td>c</td></tr></table><div class="fazer" id="G01" data-ids="MET-001"><p class="precisa">x</p><ol><li class="nossa">Pese</li></ol><pre>a {{1,2}
 
     b</pre><p>x.py</p><p class="pronto">y</p></div>
@@ -28,8 +28,9 @@ CASOS = [
     ("LAC-001", "MET-001", "erro: aberto: MET-001 não é LAC nem CTR: Prazo"),
     ('class="nossa"', "", "erro: p1: caixa sem dizer se é `nossa` ou `fora`"),
     ("<td>c</td>", "<td>c</td><td>d</td>", "aviso: p1: tabela com 4 colunas"),
-    ('<section id="p1" data-ids="CON-001">', '<section id="outra">', "erro: partes fora do padrão: resumo outra aberto glossario"),
-    (' data-ids="CON-001"', "", "erro: p1: parte sem data-ids"),
+    ('<section id="p1" data-ids="CON-001 CON-002">', '<section id="outra">', "erro: partes fora do padrão: resumo outra aberto glossario"),
+    (' data-ids="CON-001 CON-002"', "", "erro: p1: parte sem data-ids"),
+    ("CON-001 CON-002", "CON-001", "aviso: 1 CON ou TEO em nenhum quadro ou parte nem em `fora`: CON-002"),
     ('<a href="#p1">b</a>', "", "erro: o índice não lista as partes na ordem"),
     ("a%20b.mp4", "c.mp4", "erro: arquivo que não existe: c.mp4"),
     ("Prazo", "{{a escrever}}", "erro: 1 campo(s) do modelo por preencher"),
@@ -69,6 +70,10 @@ with tempfile.TemporaryDirectory() as pasta:
     assert g01.split("\n\n", 1)[1].startswith("### G01 (conferir) — registros: MET-001\n") and "resumo" not in g01, g01
     assert "\n1. <nossa> Pese\na {{1,2}\n    b\n" in g01, g01
     assert "<caixa nossa> Leitura nossax </caixa>" in tudo.split("### G01")[0], tudo
+    # --registros: nome e localizadores só do que as unidades pedidas citam
+    assert "Registros citados" not in tudo, tudo
+    assert roda("--registros", "--texto", "G01").stdout.endswith("(só leitura)\n\nMET-001 — Frete [L01 00:10]\n")
+    assert "CON-002 — Peso [L01 00:30]\n" in roda("--registros", "--texto").stdout
     # código do estudo que não está na página é sempre erro; o da fonte que a página não cita, aviso; binário, erro legível
     (base / "codigo/estudo").mkdir()
     (base / "codigo/estudo/y.py").write_text("c\n", encoding="utf-8")

@@ -134,7 +134,7 @@ def confere_citacoes(estudo, ids, aulas, fontes, erro):
                 erro(f"{onde}: cita {i}, que não existe")
             for f in sorted(set(re.findall(r"\[(L\d{2,}|B\d+)\b", l)) - set(aulas) - fontes):
                 erro(f"{onde}: evidência em {f}, que não está no índice")
-            for c in sorted(set(re.findall(r"\bcodigo/[\w./-]*\w", l))):
+            for c in sorted(set(re.findall(r"\bcodigo/[\w./-]*\w|(?<=\[EXT: )contas/[\w./-]*\.py\b", l))):
                 if not (estudo / c).is_file():
                     erro(f"{onde}: cita {c}, que não existe")
 
