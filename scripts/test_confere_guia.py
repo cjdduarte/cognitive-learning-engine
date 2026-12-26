@@ -37,6 +37,7 @@ CASOS = [
     ("    b</pre>", "  b</pre>", "erro: codigo/x.py: nenhum <pre> é igual ao arquivo inteiro"),
     ('class="fazer"', "", "erro: nenhum quadro `class=\"fazer\"`"),
     ('data-ids="MET-001"', 'data-ids="MET-001 CON-002"', "aviso: G01: usa CON-002, com linha Conferência:, e não diz `não conferido`"),
+    ("Pese</li>", 'Pese<span class="fonte" data-ev="L01 00:30">aula 1</span></li>', "aviso: G01: [L01 00:30] só está em registro com linha Conferência:"),
     (' class="pronto"', "", "erro: G01: quadro sem `pronto`"),
     ('id="G01"', 'id="G02"', "erro: quadros fora da sequência G01, G02…: G02"),
     (' data-ids="MET-001"', "", "erro: G01: quadro sem data-ids"),
@@ -74,6 +75,14 @@ with tempfile.TemporaryDirectory() as pasta:
     assert "Registros citados" not in tudo, tudo
     assert roda("--registros", "--texto", "G01").stdout.endswith("(só leitura)\n\nMET-001 — Frete [L01 00:10]\n")
     assert "CON-002 — Peso [L01 00:30]\n" in roda("--registros", "--texto").stdout
+    # --leitor: o mesmo texto e as mesmas fontes, sem código de registro nem `(conferir)`
+    assert "(LAC-001) Prazo" in tudo, tudo
+    lido = roda("--leitor", "--texto").stdout
+    assert "- Prazo" in lido and "Vale 10. [L01 00:10] [L01 00:20]" in lido and "### G01\n" in lido, lido
+    assert not any(x in lido for x in ("LAC-001", "MET-001", "(conferir)")), lido
+    # o `não conferido` escrito no quadro vale para a fonte que está nele
+    com = BOM.replace("Pese</li>", 'Pese (não conferido)<span class="fonte" data-ev="L01 00:30">aula 1</span></li>')
+    assert confere(com, base, base)[0] == [], confere(com, base, base)[0]
     # código do estudo que não está na página é sempre erro; o da fonte que a página não cita, aviso; binário, erro legível
     (base / "codigo/estudo").mkdir()
     (base / "codigo/estudo/y.py").write_text("c\n", encoding="utf-8")

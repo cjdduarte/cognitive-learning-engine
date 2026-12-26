@@ -16,7 +16,7 @@ Um por registro marcado `conferir`, com o trecho citado na evidência:
 - `CONTA NÃO FECHA (estudo)`: a conta feita pelo próprio registro está errada. Se a fonte também não fecha, dê os dois: `CONTA NÃO FECHA (fonte, estudo)`.
 - `SEM ACESSO`: não conseguiu abrir a evidência citada.
 
-Se o `conjunto.md` pedir grau, cada falha leva um, no começo da correção: `GRAVE` se quem seguir o texto faria, calcularia, decidiria ou responderia errado; `DETALHE` no resto (redação, localizador, estatuto que não muda o uso). Num veredito com várias falhas, cada uma leva o seu; `SEM ACESSO` não leva grau.
+Se o `conjunto.md` pedir grau, cada falha leva um, no começo da correção: `GRAVE` só se quem seguir o texto como está travar ou fizer, calcular ou responder algo que a fonte ou o código desmente, e a correção diz o quê; `DETALHE` no resto (redação, localizador, estatuto que não muda o uso, rigor ou ressalva que a fonte também não dá). Num veredito com várias falhas, cada uma leva o seu; `SEM ACESSO` não leva grau. Falha listada em `Recusas anteriores` só volta com prova nova, da fonte ou do código.
 
 Trecho entre aspas no idioma da fonte é citação literal: precisa estar palavra por palavra e na mesma ordem no trecho citado. A fala pode atravessar blocos seguidos do SRT; quebras de linha, hifenização de fim de linha e ligaduras do PDF não contam. Ignore caixa e pontuação só quando não mudam o sentido: sinal, separador decimal, unidade e código contam. `[…]` marca uma omissão aceita entre partes literais, na ordem original. Se só o sentido bate, é `PARCIAL`.
 

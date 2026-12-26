@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Confere a forma do `guia.html` de um estudo: partes, índice, fontes, quadros, código, caixas e lacunas.
 
-Uso: python3 confere_guia.py <pasta estudo> [--html <arquivo>] [--registros] [--texto [<id>…]]
+Uso: python3 confere_guia.py <pasta estudo> [--html <arquivo>] [--registros | --leitor] [--texto [<id>…]]
 Uma linha por problema (`erro: …` ou `aviso: …`); sai com 1 se houver erro. Só lê.
 --texto imprime a página em texto, uma unidade por parte e por quadro, com registros e localizadores: serve ao
 conjunto.md do conferente e a quem segue ou valida pelo guia; com ids (`G04 p3`), só essas unidades.
 --registros, junto de --texto, lista no fim o nome e os localizadores dos registros citados nessas unidades.
+--leitor, junto de --texto, tira os códigos dos registros e a marca `(conferir)`, que só servem ao conferente.
 Não confere o sentido: se a frase diz o que a fonte diz é trabalho do conferente.
 """
 import re
@@ -68,7 +69,7 @@ class Pagina(HTMLParser):
                 self.diz(" | " if self.colunas > 1 else "")
             if "fonte" in classes:
                 evs = [e.strip() for e in (a.get("data-ev") or "").split(";") if e.strip()]
-                parte["evs"].append(evs)
+                parte["evs"].append((self.aberta, evs))
                 self.diz("".join(f" [{e}]" for e in evs))
             if tag == "aside":
                 self.caixas.append((parte["id"], classes))
@@ -171,14 +172,14 @@ def confere(html, estudo, base):
     limpos = {e for evs, conf, _ in regs.values() if not conf for e in evs}
     todos = {e for evs, _, _ in regs.values() for e in evs}
     for p in pag.partes:
-        for evs in p["evs"]:
+        for onde, evs in p["evs"]:  # a parte, ou o quadro dela em que a fonte está
             if not evs:
-                erro(f"{p['id']}: fonte sem data-ev")
+                erro(f"{onde}: fonte sem data-ev")
             for e in evs:
                 if e not in todos:
-                    erro(f"{p['id']}: [{e}] não está em nenhum registro")
-                elif e not in limpos and "não conferido" not in pag.texto(p["id"]):
-                    aviso(f"{p['id']}: [{e}] só está em registro com linha Conferência:")
+                    erro(f"{onde}: [{e}] não está em nenhum registro")
+                elif e not in limpos and "não conferido" not in pag.texto(onde):
+                    aviso(f"{onde}: [{e}] só está em registro com linha Conferência:")
         if not p["evs"] and p["id"] not in ("rotina", "aberto", "fora", "glossario"):
             erro(f"{p['id']}: nenhuma fonte citada")
         if re.fullmatch(r"p\d+", p["id"]) and not p["ids"]:
@@ -239,8 +240,8 @@ def main(argv):
         i = argv.index("--html")
         arq = Path(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
-    lista = "--registros" in argv
-    argv = [a for a in argv if a != "--registros"]
+    lista, leitor = "--registros" in argv, "--leitor" in argv
+    argv = [a for a in argv if a not in ("--registros", "--leitor")]
     texto = "--texto" in argv
     pedidas = argv[argv.index("--texto") + 1:] if texto else []
     argv = argv[:argv.index("--texto")] if texto else argv
@@ -258,7 +259,11 @@ def main(argv):
         if fora := set(pedidas) - set(nomes):
             sys.exit(f"não existe na página: {' '.join(sorted(fora))}")
         for nome, ids, _ in pag.unidades:
-            if not pedidas or nome in pedidas:
+            if pedidas and nome not in pedidas:
+                continue
+            if leitor:
+                print(f"### {nome}\n{re.sub(rf'^- [(]{ID}(?: {ID})*[)] ', '- ', pag.texto(nome), flags=re.M)}\n")
+            else:
                 print(f"### {nome} (conferir){' — registros: ' + ids if ids else ''}\n{pag.texto(nome)}\n")
         if lista:
             regs = registros(estudo)
